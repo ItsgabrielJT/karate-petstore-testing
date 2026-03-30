@@ -7,12 +7,13 @@ Feature: Setup – Crear mascota reutilizable
     * def petData = read('classpath:data/valid-pet-data.json')
     * def uid     = java.util.UUID.randomUUID() + ''
     * def petName = 'pet-' + uid.substring(0, 8)
-    * print '>>> [create-pet] petName generado:', petName
+    * def randomId = Math.floor(Math.random() * 2000000000) + 1000000
+    * print '>>> [create-pet] petName generado:', petName, '| randomId:', randomId
 
     * def petRequest =
       """
       {
-        "id": 0,
+        "id": #(randomId),
         "name": "#(petName)",
         "photoUrls": #(petData.base.photoUrls),
         "category":  #(petData.base.category),
